@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { CategoryBadge } from './CategoryBadge';
 
 interface ArticleCardProps {
@@ -10,6 +11,7 @@ interface ArticleCardProps {
   author: string;
   publishedDate: string;
   featured?: boolean;
+  image?: string;
 }
 
 export function ArticleCard({
@@ -21,6 +23,7 @@ export function ArticleCard({
   author,
   publishedDate,
   featured = false,
+  image,
 }: ArticleCardProps) {
   const cardGradient = {
     'pregnancy': 'from-pregnancy to-amber-100',
@@ -33,16 +36,28 @@ export function ArticleCard({
     <Link href={`/blog/${slug}`}>
       <article className="group bg-white rounded-card overflow-hidden shadow-card hover:shadow-lg transition border border-border h-full cursor-pointer">
         {/* Card Image */}
-        <div className={`w-full h-48 md:h-56 bg-gradient-to-br ${cardGradient} relative overflow-hidden`}>
-          {/* SVG Pattern Placeholder */}
-          <svg className="w-full h-full opacity-10" viewBox="0 0 200 200">
-            <defs>
-              <pattern id="pattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-                <circle cx="20" cy="20" r="15" fill="currentColor" />
-              </pattern>
-            </defs>
-            <rect x="0" y="0" width="200" height="200" fill="url(#pattern)" />
-          </svg>
+        <div className="w-full h-48 md:h-56 bg-gray-200 relative overflow-hidden">
+          {image ? (
+            <Image
+              src={image}
+              alt={title}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              className="object-cover group-hover:scale-105 transition duration-300"
+            />
+          ) : (
+            <div className={`w-full h-full bg-gradient-to-br ${cardGradient}`}>
+              {/* SVG Pattern Placeholder */}
+              <svg className="w-full h-full opacity-10" viewBox="0 0 200 200">
+                <defs>
+                  <pattern id="pattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <circle cx="20" cy="20" r="15" fill="currentColor" />
+                  </pattern>
+                </defs>
+                <rect x="0" y="0" width="200" height="200" fill="url(#pattern)" />
+              </svg>
+            </div>
+          )}
         </div>
 
         {/* Content */}

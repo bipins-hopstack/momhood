@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArticleCard } from '@/components/ArticleCard';
 import { TopicHub } from '@/components/TopicHub';
 import { NewsletterSignup } from '@/components/NewsletterSignup';
@@ -33,6 +34,7 @@ const featuredArticles = [
     readTime: 8,
     author: 'Dr. Meera Kapoor',
     publishedDate: '2024-03-15',
+    image: '/pregnant-woman-bed.jpg',
   },
   {
     slug: 'first-48-hours-newborn',
@@ -42,6 +44,7 @@ const featuredArticles = [
     readTime: 10,
     author: 'Priya Sharma',
     publishedDate: '2024-03-10',
+    image: '/mother-newborn-couch.jpg',
   },
   {
     slug: 'toddler-sleep-regression',
@@ -51,6 +54,7 @@ const featuredArticles = [
     readTime: 7,
     author: 'Anjali Desai',
     publishedDate: '2024-03-05',
+    image: '/mother-toddler-indoors.jpg',
   },
 ];
 
@@ -91,20 +95,16 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Hero Illustration */}
-            <div className="relative h-64 md:h-80 flex items-center justify-center">
-              <svg className="w-full h-full max-w-md" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-                {/* Abstract mother figure */}
-                <circle cx="200" cy="100" r="40" fill="#FFFFFF" opacity="0.9" />
-                <path d="M200 140 Q160 180 160 240 Q160 280 200 290 Q240 280 240 240 Q240 180 200 140" fill="#FFFFFF" opacity="0.9" />
-                <path d="M160 180 L120 160 L130 200 Z" fill="#FFFFFF" opacity="0.8" />
-                <path d="M240 180 L280 160 L270 200 Z" fill="#FFFFFF" opacity="0.8" />
-                
-                {/* Decorative circles */}
-                <circle cx="100" cy="80" r="20" fill="#FFFFFF" opacity="0.4" />
-                <circle cx="300" cy="120" r="30" fill="#FFFFFF" opacity="0.3" />
-                <circle cx="80" cy="250" r="25" fill="#FFFFFF" opacity="0.35" />
-              </svg>
+            {/* Hero Image */}
+            <div className="relative h-64 md:h-80 flex items-center justify-center rounded-lg overflow-hidden shadow-lg">
+              <Image
+                src="/joyful-mother-newborn.jpg"
+                alt="Happy mother with newborn"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+                priority
+              />
             </div>
           </div>
         </div>
